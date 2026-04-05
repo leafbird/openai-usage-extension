@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "OpenAI Usage Inspector",
+  "version": "0.1.0",
+  "description": "Reads usage and limit data from an authenticated OpenAI/ChatGPT session.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://platform.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "OpenAI Usage Inspector",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://platform.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "page-hook.js",
+        "extractor.js"
+      ],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://platform.openai.com/*"
+      ]
+    }
+  ]
+}
